@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Acme",
+    "slug": "go-fullstack",
+    "scheme": "gofullstack",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router", "expo-localization"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "bundleIdentifier": "app.gofullstack.mobile", "supportsTablet": false },
+    "android": { "package": "app.gofullstack.mobile" }
+  }
+}
