@@ -7,7 +7,25 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "plugins": ["expo-router", "expo-localization", "expo-secure-store", "expo-web-browser", "expo-apple-authentication", "expo-device", "@sentry/react-native/expo"],
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-apple-authentication",
+      "expo-device",
+      "@sentry/react-native/expo",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Acme uses your photos so you can add them to your profile.",
+          "cameraPermission": "Acme uses the camera so you can take profile photos.",
+          "microphonePermission": false
+        }
+      ],
+      ["expo-location", { "locationWhenInUsePermission": "Acme uses your location to show you people nearby. Others only see a distance, never your exact location." }],
+      "@react-native-community/datetimepicker"
+    ],
     "experiments": { "typedRoutes": true },
     "ios": { "bundleIdentifier": "app.gofullstack.mobile", "supportsTablet": false, "usesAppleSignIn": true },
     "android": { "package": "app.gofullstack.mobile" }
