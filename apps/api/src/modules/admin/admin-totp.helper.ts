@@ -5,7 +5,7 @@ import * as qrcode from 'qrcode';
 const ISSUER = 'Acme';
 
 @Injectable()
-export class TotpHelper {
+export class AdminTotpHelper {
   /** Generate a new base32 TOTP secret. */
   generateSecret(): string {
     return authenticator.generateSecret();
