@@ -1,5 +1,5 @@
 export const en = {
-  common: { appName: 'Acme', language: 'Language', english: 'English', vietnamese: 'Tiếng Việt' },
+  common: { appName: 'Acme', language: 'Language', english: 'English', vietnamese: 'Tiếng Việt', back: 'Back' },
   tabs: { discover: 'Discover', matches: 'Matches', chat: 'Chat', profile: 'Profile' },
   auth: {
     back: 'Back',
