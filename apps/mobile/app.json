@@ -20,15 +20,17 @@
         "expo-image-picker",
         {
           "photosPermission": "Acme uses your photos so you can add them to your profile.",
-          "cameraPermission": "Acme uses the camera so you can take profile photos.",
-          "microphonePermission": "Acme uses the microphone so you can send voice messages in chat."
+          "cameraPermission": "Acme uses the camera so you can take profile photos and a verification selfie, and make video calls with your matches.",
+          "microphonePermission": "Acme uses the microphone so you can send voice messages and make video calls with your matches."
         }
       ],
       ["expo-location", { "locationWhenInUsePermission": "Acme uses your location to show you people nearby. Others only see a distance, never your exact location." }],
-      ["expo-camera", { "cameraPermission": "Acme uses the front camera so you can take a verification selfie.", "microphonePermission": "Acme uses the microphone so you can send voice messages in chat." }],
-      ["expo-audio", { "microphonePermission": "Acme uses the microphone so you can send voice messages in chat.", "enableBackgroundPlayback": false }],
+      ["expo-camera", { "cameraPermission": "Acme uses the camera so you can take profile photos and a verification selfie, and make video calls with your matches.", "microphonePermission": "Acme uses the microphone so you can send voice messages and make video calls with your matches." }],
+      ["expo-audio", { "microphonePermission": "Acme uses the microphone so you can send voice messages and make video calls with your matches.", "enableBackgroundPlayback": false }],
       "@react-native-community/datetimepicker",
-      ["expo-notifications", { "color": "#7444C0", "defaultChannel": "messages" }]
+      ["expo-notifications", { "color": "#7444C0", "defaultChannel": "messages" }],
+      "@livekit/react-native-expo-plugin",
+      ["@config-plugins/react-native-webrtc", { "cameraPermission": "Acme uses the camera so you can take profile photos and a verification selfie, and make video calls with your matches.", "microphonePermission": "Acme uses the microphone so you can send voice messages and make video calls with your matches." }]
     ],
     "experiments": { "typedRoutes": true },
     "ios": { "bundleIdentifier": "app.gofullstack.mobile", "supportsTablet": false, "usesAppleSignIn": true },
