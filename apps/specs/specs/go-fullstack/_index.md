@@ -233,17 +233,16 @@ When a value changes, change the core export and this table in the same commit.
 ## API module map
 
 Every folder in `apps/api/src/modules/`, with what it owns, its spec and its BullMQ
-queue (names in `@queue/core/job-names.ts`; processors in `@queue/<name>/` unless
-noted). Spec files are named by feature and modules by noun, so one spec can cover
+queue (names in `@queue/core/job-names.ts`; processors in `@queue/<name>/`, ENG-102). Spec files are named by feature and modules by noun, so one spec can cover
 several modules.
 
 | Module | Owns | Spec | Queue |
 |---|---|---|---|
-| `@core` | Config, Prisma, Redis, cache, logger, errors and filters, guards and principals, decorators, pipes, GraphQL setup, crypto, rate limiter, S3 and storage, email (OTP and account mail), observability, seed | [Engineering](/specs/go-fullstack/engineering) | `mail` (`@core/email/mail.processor.ts`) |
+| `@core` | Config, Prisma, Redis, cache, logger, errors and filters, guards and principals, decorators, pipes, GraphQL setup, crypto, rate limiter, S3 and storage, email (OTP and account mail), observability, seed | [Engineering](/specs/go-fullstack/engineering) | `mail` |
 | `@queue` | Queue module, queue and job name registry, the domain processors | [Engineering](/specs/go-fullstack/engineering) | — |
 | `@shared` | Scalars, validators, shared enums and DTOs, cursor pagination (`paginate()`), utils | [Engineering](/specs/go-fullstack/engineering#graphql-naming-and-pagination) | — |
 | `auth` | Email and SMS OTP, Google / Apple / Facebook id-token sign-in, identities, sessions, member auth | [Accounts](/specs/go-fullstack/accounts) | — |
-| `users` | User row, status, consent, delete / restore / purge, underage block, data export, last active, Passport (`users/passport`) | [Accounts](/specs/go-fullstack/accounts), [Discovery](/specs/go-fullstack/discovery#passport) | `users` (`users/jobs`) |
+| `users` | User row, status, consent, delete / restore / purge, underage block, data export, last active, Passport (`users/passport`) | [Accounts](/specs/go-fullstack/accounts), [Discovery](/specs/go-fullstack/discovery#passport) | `users` |
 | `profiles` | Profile fields, lifestyle, prompts, video, Spotify / Instagram, onboarding, discovery settings, pause, text rules | [Profile](/specs/go-fullstack/profile) | — |
 | `photos` | Profile photos, order, moderation status (uses `files`) | [Profile](/specs/go-fullstack/profile#photos) | — |
 | `files` | Presign → upload → confirm → claim, 24 h cleanup | [Profile](/specs/go-fullstack/profile#photos), [Chat](/specs/go-fullstack/chat) | — |
