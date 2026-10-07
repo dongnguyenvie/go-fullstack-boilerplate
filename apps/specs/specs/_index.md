@@ -12,14 +12,10 @@ other.
 
 ➡️ **[Acme spec](/specs/go-fullstack/_index)** — start here. Product in one
 paragraph, glossary, the seven business-logic principles expanded into numbered
-rules, and the API module map.
+rules, spec conventions, shared constants and the API module map.
 
-| Spec | Covers |
-|---|---|
-| [Accounts](/specs/go-fullstack/accounts) | Email OTP, Google / Apple sign-in, consent, sessions, recovery, change email, delete account, admin accounts |
-| [Profile](/specs/go-fullstack/profile) | Onboarding, photos, profile fields, discovery settings, pause, text rules |
-| [Discovery](/specs/go-fullstack/discovery) | The card deck: filters, exclusions, ordering, auto-widen, like limits, super likes, rewind |
-| [Matching](/specs/go-fullstack/matching) | Match creation, "It's a match", match list, likes-you, unmatch |
+The [spec map](/specs/go-fullstack/_index#spec-map) there lists every spec file with
+its rule prefix and what it covers.
 
 How to use it: a feature has a spec here **before** it is built. If the spec is
 wrong, fix the spec in the same commit as the code. Product scope and decisions
