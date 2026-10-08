@@ -1,0 +1,7 @@
+{
+  "NSCameraUsageDescription": "Acme uses the camera so you can take profile photos and a verification selfie, and make video calls with your matches.",
+  "NSMicrophoneUsageDescription": "Acme uses the microphone so you can send voice messages and make video calls with your matches.",
+  "NSPhotoLibraryUsageDescription": "Acme uses your photos and videos so you can add them to your profile.",
+  "NSContactsUsageDescription": "Acme reads your contacts on this device so you can pick people to hide from. Contacts are never uploaded.",
+  "NSLocationWhenInUseUsageDescription": "Acme uses your location to show you people nearby. Others only see a distance, never your exact location."
+}
