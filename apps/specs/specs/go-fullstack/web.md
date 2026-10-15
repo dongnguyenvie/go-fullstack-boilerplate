@@ -81,7 +81,7 @@ as mobile; this file lists only what is different or web-specific.
 ## Tokens and the API client
 
 How the web holds the member session ([Accounts](/specs/go-fullstack/accounts#sessions)).
-Code: `apps/web/modules/session`, `apps/web/modules/graphql`, `apps/web/server/api/session`.
+Code: `apps/web/core/session`, `apps/web/core/graphql`, `apps/web/server/api/session`.
 
 | Rule | Value |
 |---|---|
