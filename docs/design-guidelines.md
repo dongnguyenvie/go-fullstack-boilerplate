@@ -4,7 +4,7 @@ How theming works in `apps/web`. The token values and their uses are specified i
 `apps/specs/specs/go-fullstack/web-shell.md` *Design tokens*; the rules components follow are
 engineering.md ENG-140..142 (tokens, sizes, base components) and ENG-143..146 (formats, errors,
 loading). The visual reference is [`mockups/app-redesign.html`](../mockups/app-redesign.html).
-Mobile uses the same palette through `apps/mobile/src/lib/colors.ts` and its theme tokens (ENG-132,
+Mobile uses the same palette through `apps/mobile/src/shared/theme/colors.ts` and its theme tokens (ENG-132,
 ENG-374).
 
 - **Single source of truth:** `apps/web/app/assets/css/main.css` (Tailwind v4, CSS-first: there is
