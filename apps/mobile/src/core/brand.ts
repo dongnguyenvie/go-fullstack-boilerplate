@@ -8,6 +8,9 @@
 export const LINK_SCHEME = 'gofullstack';
 
 /** Bundle id, for the release name where the runtime reports none (Expo Go). */
+/** WebSocket subprotocol of the realtime endpoint (`GET /v1/realtime`). */
+export const REALTIME_PROTOCOL = `${LINK_SCHEME}.realtime.v1`;
+
 export const APP_ID = 'app.gofullstack.mobile';
 
 const STORAGE_PREFIX = 'hf.';
