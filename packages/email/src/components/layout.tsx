@@ -48,8 +48,8 @@ export function Layout({
   children,
   footNote,
   manageNotificationsUrl,
-  brand = 'Acme',
-  footerReason = 'You are receiving this because you have a Acme account.',
+  brand = 'Boilerplate',
+  footerReason = 'You are receiving this because you have a Boilerplate account.',
   lang = 'en',
   manageNotificationsLabel = 'Manage notifications',
 }: LayoutProps) {

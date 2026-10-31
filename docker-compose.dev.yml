@@ -12,11 +12,11 @@
 #   docker compose -f docker-compose.dev.yml --profile local-s3 up -d
 #
 # console http://localhost:9001 (minioadmin / minioadmin); the `minio-init` job
-# creates the `app-photos` bucket on first start.
+# creates the `go-ts-boilerplate-photos` bucket on first start.
 # MinIO no longer publishes images on Docker Hub or quay.io; pgsty/minio and pgsty/mc
 # are drop-in community builds of the same server and client.
 # Point the API at it with, in apps/api/.env:
-#   S3_BUCKET=app-photos
+#   S3_BUCKET=go-ts-boilerplate-photos
 #   S3_ACCESS_KEY_ID=minioadmin
 #   S3_SECRET_ACCESS_KEY=minioadmin
 #   S3_ENDPOINT=http://localhost:9000
@@ -30,12 +30,12 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: go-fullstack-postgres
+    container_name: go-ts-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: go_fullstack
+      POSTGRES_DB: go_ts_boilerplate
     ports:
       - '5432:5432'
     volumes:
@@ -43,7 +43,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: go-fullstack-redis
+    container_name: go-ts-redis
     restart: unless-stopped
     ports:
       - '6379:6379'
@@ -52,7 +52,7 @@ services:
 
   minio:
     image: pgsty/minio:latest
-    container_name: go-fullstack-minio
+    container_name: go-ts-minio
     profiles: ['local-s3']
     restart: unless-stopped
     command: server /data --console-address ":9001"
@@ -72,18 +72,18 @@ services:
 
   minio-init:
     image: pgsty/mc:latest
-    container_name: go-fullstack-minio-init
+    container_name: go-ts-minio-init
     profiles: ['local-s3']
     depends_on:
       minio:
         condition: service_healthy
     entrypoint: >
       sh -c "mc alias set local http://minio:9000 minioadmin minioadmin &&
-             mc mb --ignore-existing local/app-photos"
+             mc mb --ignore-existing local/go-ts-boilerplate-photos"
     restart: 'no'
   mailpit:
     image: axllent/mailpit:latest
-    container_name: go-fullstack-mailpit
+    container_name: go-ts-mailpit
     restart: unless-stopped
     ports:
       - '1025:1025'
