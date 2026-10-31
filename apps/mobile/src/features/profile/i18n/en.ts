@@ -152,7 +152,7 @@ export const en = {
     },
   },
   errors: {
-    ENTITLEMENT_REQUIRED: 'This setting is part of Acme Plus and Gold.',
+    ENTITLEMENT_REQUIRED: 'This setting is part of Boilerplate Plus and Gold.',
   },
   lifestyle: {
     title: 'Lifestyle',

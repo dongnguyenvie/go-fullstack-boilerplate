@@ -24,18 +24,18 @@ interface ReplyCopy {
 
 export const supportRequestReplyCopy: Record<EmailLocale, ReplyCopy> = {
   en: {
-    subject: 'Acme support replied to your message',
-    preview: 'You have a reply from Acme support.',
-    heading: 'A reply from Acme support',
+    subject: 'Boilerplate support replied to your message',
+    preview: 'You have a reply from Boilerplate support.',
+    heading: 'A reply from Boilerplate support',
     original: 'Your original message',
-    footerReason: 'You are receiving this because you contacted Acme support.',
+    footerReason: 'You are receiving this because you contacted Boilerplate support.',
   },
   vi: {
-    subject: 'Bộ phận hỗ trợ Acme đã trả lời bạn',
-    preview: 'Bạn có một phản hồi từ bộ phận hỗ trợ Acme.',
-    heading: 'Phản hồi từ bộ phận hỗ trợ Acme',
+    subject: 'Bộ phận hỗ trợ Boilerplate đã trả lời bạn',
+    preview: 'Bạn có một phản hồi từ bộ phận hỗ trợ Boilerplate.',
+    heading: 'Phản hồi từ bộ phận hỗ trợ Boilerplate',
     original: 'Tin nhắn ban đầu của bạn',
-    footerReason: 'Bạn nhận được email này vì bạn đã liên hệ bộ phận hỗ trợ Acme.',
+    footerReason: 'Bạn nhận được email này vì bạn đã liên hệ bộ phận hỗ trợ Boilerplate.',
   },
 };
 
