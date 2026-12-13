@@ -8,13 +8,15 @@
 [![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)](https://expo.dev)
 [![Turborepo](https://img.shields.io/badge/Turborepo-pnpm-EF4444?logo=turborepo&logoColor=white)](https://turbo.build)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Vibe coding ready](https://img.shields.io/badge/vibe%20coding-ready-8A2BE2)](#built-for-vibe-coding-and-ai-agents)
+[![AGENTS.md](https://img.shields.io/badge/AGENTS.md-included-blue)](AGENTS.md)
 
 **A production-ready Go full-stack boilerplate and starter kit: a Golang REST API (Gin, huma
 OpenAPI 3.1, GORM, PostgreSQL, Redis), a Nuxt 4 web app with an admin dashboard, and an Expo
 React Native mobile app, in one Turborepo monorepo.**
 
 Use it to start a SaaS, a community or social app, or any product that needs web, mobile and an
-admin console on one Go backend. Click **Use this template** on GitHub to get your own copy.
+admin console on one Go backend. It is ready for vibe coding with AI agents. Click **Use this template** on GitHub to get your own copy.
 
 It ships the foundation (email / phone OTP and Google / Apple / Facebook sign-in, RBAC admin,
 S3 file uploads, WebSocket realtime, push and email notifications, app config, support,
@@ -26,6 +28,15 @@ photos, safety, moderation and store subscriptions.
 - Conventions (agent entry point): [`CLAUDE.md`](CLAUDE.md); other agents: [`AGENTS.md`](AGENTS.md)
 - How to work (setup, spec first, generators, gates, commits): [`docs/workflow.md`](docs/workflow.md)
 - Where to find what: [`docs/codebase-summary.md`](docs/codebase-summary.md)
+
+## Built for vibe coding and AI agents
+
+Made to be built with Claude Code, Cursor, Codex, Copilot or any coding agent:
+
+- [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md): conventions, layout and rules the agent reads first
+- Spec first: business rules live in the spec hub with IDs that the code cites
+- Gates catch what an agent gets wrong (format, lint, types, structure, contract, i18n)
+- Generators and the OpenAPI contract keep the API, web and mobile clients in sync
 
 ## Architecture
 
