@@ -2,12 +2,12 @@
 # Go API image: cmd/api (HTTP + in-process queue workers), cmd/worker (queue workers only, for a
 # shared queue driver), goose and the migrations, cmd/seed. Build from the repo root:
 #
-#   docker build -f apps/api/Dockerfile -t go-ts-boilerplate-api .
+#   docker build -f apps/api/Dockerfile -t go-fullstack-boilerplate-api .
 #
-# Run:     docker run --env-file apps/api/.env -p 7001:7001 go-ts-boilerplate-api
-# Worker:  docker run --env-file apps/api/.env go-ts-boilerplate-api /app/worker
-# Migrate: docker run --env-file apps/api/.env go-ts-boilerplate-api /app/goose -dir /app/migrations postgres "$DATABASE_URL" up
-# Seed:    docker run --env-file apps/api/.env go-ts-boilerplate-api /app/seed
+# Run:     docker run --env-file apps/api/.env -p 7001:7001 go-fullstack-boilerplate-api
+# Worker:  docker run --env-file apps/api/.env go-fullstack-boilerplate-api /app/worker
+# Migrate: docker run --env-file apps/api/.env go-fullstack-boilerplate-api /app/goose -dir /app/migrations postgres "$DATABASE_URL" up
+# Seed:    docker run --env-file apps/api/.env go-fullstack-boilerplate-api /app/seed
 
 # ---- mail templates: packages/email renders the Go templates the mailer embeds ----------------
 FROM node:24-alpine AS email

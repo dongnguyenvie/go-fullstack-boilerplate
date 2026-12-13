@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Throwaway stack for the API tests: Postgres, MinIO, Mailpit and Redis named go-ts-test-* on free
-# ports. It never touches other projects' containers (laradock holds 5432 / 6379; go-ts-boilerplate-platform
-# owns the go-ts-* names).
+# Throwaway stack for the API tests: Postgres, MinIO, Mailpit and Redis named gofs-test-* on free
+# ports. It never touches other projects' containers (laradock holds 5432 / 6379; other projects
+# owns the gofs-* names).
 #
 #   scripts/test-stack.sh up           start (idempotent), create the bucket, migrate, seed
 #   scripts/test-stack.sh env          print the variables the API and the tests read (eval or > .env.test):
@@ -18,23 +18,23 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DOCKER="${DOCKER:-docker}"
-PG=go-ts-test-postgres
-MINIO=go-ts-test-minio
-MAIL=go-ts-test-mailpit
-NET=go-ts-test-net
+PG=gofs-test-postgres
+MINIO=gofs-test-minio
+MAIL=gofs-test-mailpit
+NET=gofs-test-net
 PG_PORT=55432
 S3_PORT=59000
 S3_CONSOLE_PORT=59001
 SMTP_PORT=51025
 MAIL_UI_PORT=58025
-REDIS=go-ts-test-redis
+REDIS=gofs-test-redis
 REDIS_PORT=56379
 
 print_env() {
   local mode="${1:-single}" driver=memory
   [ "$mode" = cluster ] && driver=redis
   cat <<ENV
-DATABASE_URL=postgresql://user:password@127.0.0.1:$PG_PORT/go_ts_test?sslmode=disable
+DATABASE_URL=postgresql://user:password@127.0.0.1:$PG_PORT/gofs_test?sslmode=disable
 PORT=7101
 APP_ENV=test
 NODE_ENV=test
@@ -51,14 +51,14 @@ APP_ENCRYPTION_KEY=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
 SMS_PROVIDER=stub
 SMTP_HOST=127.0.0.1
 SMTP_PORT=$SMTP_PORT
-S3_BUCKET=go-ts-test
+S3_BUCKET=gofs-test
 S3_ACCESS_KEY_ID=minioadmin
 S3_SECRET_ACCESS_KEY=minioadmin
 S3_ENDPOINT=http://127.0.0.1:$S3_PORT
 S3_PUBLIC_URL=http://127.0.0.1:$S3_PORT
 S3_FORCE_PATH_STYLE=true
 S3_KEY_PREFIX=
-ADMIN_EMAIL=admin@go-ts-test.local
+ADMIN_EMAIL=admin@gofs-test.local
 ADMIN_PASSWORD=test-admin-password-123
 MAILPIT_API=http://127.0.0.1:$MAIL_UI_PORT
 TEST_API_URL=http://127.0.0.1:7101
@@ -68,7 +68,7 @@ ENV
 up() {
   "$DOCKER" network inspect "$NET" >/dev/null 2>&1 || "$DOCKER" network create "$NET" >/dev/null
   "$DOCKER" inspect "$PG" >/dev/null 2>&1 || "$DOCKER" run -d --name "$PG" --network "$NET" \
-    -e POSTGRES_USER=user -e POSTGRES_PASSWORD=password -e POSTGRES_DB=go_ts_test \
+    -e POSTGRES_USER=user -e POSTGRES_PASSWORD=password -e POSTGRES_DB=gofs_test \
     -p "127.0.0.1:$PG_PORT:5432" postgres:16-alpine >/dev/null
   "$DOCKER" inspect "$MINIO" >/dev/null 2>&1 || "$DOCKER" run -d --name "$MINIO" --network "$NET" \
     -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
@@ -81,7 +81,7 @@ up() {
 
   echo "waiting for postgres..."
   for _ in $(seq 1 60); do
-    "$DOCKER" exec "$PG" pg_isready -U user -d go_ts_test >/dev/null 2>&1 && break
+    "$DOCKER" exec "$PG" pg_isready -U user -d gofs_test >/dev/null 2>&1 && break
     sleep 1
   done
   echo "waiting for redis..."
@@ -95,7 +95,7 @@ up() {
     sleep 1
   done
   "$DOCKER" run --rm --network "$NET" --entrypoint /bin/sh pgsty/mc:latest -c \
-    "mc alias set t http://$MINIO:9000 minioadmin minioadmin >/dev/null && mc mb --ignore-existing t/go-ts-test >/dev/null"
+    "mc alias set t http://$MINIO:9000 minioadmin minioadmin >/dev/null && mc mb --ignore-existing t/gofs-test >/dev/null"
 
   set -a
   eval "$(print_env)"

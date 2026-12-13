@@ -39,7 +39,7 @@ type Config struct {
 	RequestTimeoutMS  int    `env:"REQUEST_TIMEOUT_MS" envDefault:"15000"`
 	SupportInboxEmail string `env:"SUPPORT_INBOX_EMAIL"`
 
-	DatabaseURL string `env:"DATABASE_URL" envDefault:"postgresql://user:password@localhost:5432/go_ts_boilerplate?sslmode=disable"`
+	DatabaseURL string `env:"DATABASE_URL" envDefault:"postgresql://user:password@localhost:5432/go_fullstack_boilerplate?sslmode=disable"`
 	DB          DB
 
 	CacheDriver  string `env:"CACHE_DRIVER" envDefault:"memory"`

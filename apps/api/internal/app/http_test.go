@@ -582,7 +582,7 @@ type adminSess struct {
 // makeAdmin inserts an active account with a known password and no authenticator.
 func (h *harness) makeAdmin(t *testing.T, role string, mustChange bool) (email, password string) {
 	t.Helper()
-	email, password = unique(role)+"@go-ts-test.local", "pw-"+unique("x")+"-long"
+	email, password = unique(role)+"@gofs-test.local", "pw-"+unique("x")+"-long"
 	hash, err := argon2id.New(argon2id.Params{Memory: 1024, Time: 1, Threads: 1, SaltLen: 16, KeyLen: 32}).Hash(password)
 	if err != nil {
 		t.Fatal(err)
@@ -661,7 +661,7 @@ func TestAdminSignInFlow(t *testing.T) {
 	email, pw := h.makeAdmin(t, "admin", false)
 
 	// wrong password and unknown account answer alike
-	for _, c := range [][2]string{{email, "wrong-password-xx"}, {"ghost@go-ts-test.local", pw}} {
+	for _, c := range [][2]string{{email, "wrong-password-xx"}, {"ghost@gofs-test.local", pw}} {
 		r := h.c.Post(t, "/v1/admin/auth/sign-in", "", map[string]any{"email": c[0], "password": c[1]})
 		if p := r.Problem(t); r.Status != 401 || p.Code != "INVALID_CREDENTIALS" {
 			t.Fatalf("%v: %d %+v", c, r.Status, p)
@@ -760,7 +760,7 @@ func TestAdminTemporaryPasswordAndPermissions(t *testing.T) {
 	root := h.adminSession(t, "admin")
 
 	// admin creates a moderator: temporary password, must change it
-	modEmail := unique("mod") + "@go-ts-test.local"
+	modEmail := unique("mod") + "@gofs-test.local"
 	r := h.c.Post(t, "/v1/admin/accounts", root.Access, map[string]any{"email": modEmail, "role": "moderator"})
 	if r.Status != 201 {
 		t.Fatalf("create account: %d %s", r.Status, r.Body)
@@ -792,7 +792,7 @@ func TestAdminTemporaryPasswordAndPermissions(t *testing.T) {
 	if p := r.Problem(t); r.Status != 403 || p.Code != "PERMISSION_REQUIRED" {
 		t.Fatalf("moderator on admin accounts: %d %+v", r.Status, p)
 	}
-	if r := h.c.Post(t, "/v1/admin/accounts", mod.Access, map[string]any{"email": unique("x") + "@go-ts-test.local", "role": "moderator"}); r.Status != 403 {
+	if r := h.c.Post(t, "/v1/admin/accounts", mod.Access, map[string]any{"email": unique("x") + "@gofs-test.local", "role": "moderator"}); r.Status != 403 {
 		t.Fatalf("moderator created an account: %d", r.Status)
 	}
 	// but may read what a moderator may read

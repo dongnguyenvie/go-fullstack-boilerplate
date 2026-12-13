@@ -222,9 +222,9 @@ of `CLAUDE.md` and `SUMMARY.md` changes in 3.3, on `master`, before any agent wo
 Fresh history (default):
 
 ```sh
-git clone --depth 1 https://github.com/dongnguyenvie/go-ts-boilerplate.git acme-platform
+git clone --depth 1 https://github.com/dongnguyenvie/go-fullstack-boilerplate.git acme-platform
 cd acme-platform && git rev-parse --short HEAD     # note the source commit
-rm -rf .git && git init -b master && git add -A && git commit -m "chore: start from go-ts-boilerplate <sha>"
+rm -rf .git && git init -b master && git add -A && git commit -m "chore: start from go-fullstack-boilerplate <sha>"
 gh repo create <owner>/acme-platform --private --source . --remote origin --push
 ```
 
@@ -456,7 +456,7 @@ Gate: `pnpm lint:spec`, `pnpm check:docs`, `pnpm check:strip apps/specs docs`, t
 | 2 | `users` export sources (`usersExports` in `adapters_users.go`), the admin member index and detail sections, and the `AdminMetric` sources read tables of other modules | They fail to build once the module is gone; adapt user detail, the export and `AdminMetric` (keep the sources of kept modules only) |
 | 3 | `notifications` reads `chats` and `safety` through their ports for the push gate | Remove the `Providers` fields with the module, or bind a no-op |
 | 4 | The mailer renders `packages/email` templates exported to `component/mailer/templates/gen` (gitignored): after deleting or renaming a template, a stale or empty `gen/` means a send fails with `ErrNotGenerated` (a 500) while `go build` still passes | `pnpm --filter @repo/email export:go` after every template change; `pnpm generate` runs it; a fresh worktree needs `pnpm generate` before any HTTP test |
-| 5 | `apps/api/scripts/test-stack.sh` starts `go-ts-test-postgres`, `-minio`, `-mailpit` on fixed host ports 55432, 59000/59001, 51025, 58025 and the API on 7101; `pnpm --filter api test:http` needs its `HTTP_TESTS` switch (the `test:http` script sets it) | Rename the containers and ports in the fork if two stacks run on one machine; the HTTP tests stay out of `typecheck:all` (ENG-441) |
+| 5 | `apps/api/scripts/test-stack.sh` starts `gofs-test-postgres`, `-minio`, `-mailpit` on fixed host ports 55432, 59000/59001, 51025, 58025 and the API on 7101; `pnpm --filter api test:http` needs its `HTTP_TESTS` switch (the `test:http` script sets it) | Rename the containers and ports in the fork if two stacks run on one machine; the HTTP tests stay out of `typecheck:all` (ENG-441) |
 | 6 | huma panics when two Go types share an OpenAPI schema name: `pnpm --filter api openapi` and `check:openapi` fail with the two type names. Orval also emits a duplicate when a query parameter and a schema property share an enum name (patched by `fixSpec` in `apps/web/orval.config.ts`) | Give one of the two types a distinct schema name; keep the `fixSpec` patch or fix the names |
 | 7 | `scripts/gen/check.mjs` and `scripts/gen/index.mjs` use kept modules for their samples | Point the samples at a module that stays (`users`, `support`); keep the `// gen:store` / `// gen:operations` / `// gen:jobs` markers in any module you want to generate into |
 | 8 | `scripts/e2e-web/smoke.mjs` sets the member ACTIVE in SQL (`psql` on the PATH, the API env exported) | Write the `users` columns the fork has |
@@ -549,7 +549,7 @@ the Boilerplate itself and its demo modules, so it fails here by design:
 
 | Group | Finds | Fails |
 |---|---|---|
-| `names` | `go-ts-boilerplate`, `com.example.boilerplate`, `specs/boilerplate`, `BP-` task ids, in contents and paths | yes |
+| `names` | `go-fullstack-boilerplate`, `com.example.boilerplate`, `specs/boilerplate`, `BP-` task ids, in contents and paths | yes |
 | `prefixes` | rule prefixes `CHA`, `PHO`, `SAF`, `MOD`, `SUB` cited in `apps`, `packages`, `scripts` | yes |
 | `terms` | the demo modules' vocabulary, as words or identifier parts (`gallery` hits `GalleryGrid`, `GALLERY_LIMIT`) | yes |
 | `review` | generic words other products also use (`demo`, `sandbox`, `safety`, `reports`) | no, review every hit |

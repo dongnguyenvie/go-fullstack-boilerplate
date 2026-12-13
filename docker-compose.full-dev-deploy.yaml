@@ -36,7 +36,7 @@ services:
   # ── Go API (apps/api/Dockerfile: distroless, cmd/api + cmd/worker + goose) ────
   # One-shot: applies the goose migrations, then the API starts.
   migrate:
-    image: ${DOCKER_HUB_USERNAME}/go-ts-boilerplate-api:${TAG:-latest}
+    image: ${DOCKER_HUB_USERNAME}/go-fullstack-boilerplate-api:${TAG:-latest}
     build:
       context: .
       dockerfile: apps/api/Dockerfile
@@ -46,11 +46,11 @@ services:
         condition: service_healthy
     command: ['/app/goose', '-dir', '/app/migrations', 'postgres', '${DATABASE_URL}', 'up']
     networks:
-      - go-ts-net
+      - gofs-net
 
   # HTTP only (cmd/api --worker=false): enqueues jobs on Redis, never runs them.
   api:
-    image: ${DOCKER_HUB_USERNAME}/go-ts-boilerplate-api:${TAG:-latest}
+    image: ${DOCKER_HUB_USERNAME}/go-fullstack-boilerplate-api:${TAG:-latest}
     restart: unless-stopped
     depends_on:
       migrate:
@@ -64,12 +64,12 @@ services:
     ports:
       - '${API_PORT:-7001}:7001'
     networks:
-      - go-ts-net
+      - gofs-net
 
   # Queue workers, the events relay and the schedules (cmd/worker), no HTTP server. Each schedule
   # tick runs once however many workers run (ENG-486).
   worker:
-    image: ${DOCKER_HUB_USERNAME}/go-ts-boilerplate-api:${TAG:-latest}
+    image: ${DOCKER_HUB_USERNAME}/go-fullstack-boilerplate-api:${TAG:-latest}
     restart: unless-stopped
     depends_on:
       migrate:
@@ -80,7 +80,7 @@ services:
     environment:
       <<: *api-env
     networks:
-      - go-ts-net
+      - gofs-net
 
   # ── PostgreSQL ─────────────────────────────────────────────────────────────
   postgres:
@@ -89,16 +89,16 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
-      POSTGRES_DB: ${POSTGRES_DB:-go_ts_boilerplate}
+      POSTGRES_DB: ${POSTGRES_DB:-go_fullstack_boilerplate}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-go_ts_boilerplate}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-go_fullstack_boilerplate}']
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - go-ts-net
+      - gofs-net
 
   # ── Redis ──────────────────────────────────────────────────────────────────
   redis:
@@ -114,12 +114,12 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - go-ts-net
+      - gofs-net
 
 volumes:
   postgres_data:
   redis_data:
 
 networks:
-  go-ts-net:
+  gofs-net:
     driver: bridge

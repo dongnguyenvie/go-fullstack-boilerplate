@@ -1,15 +1,51 @@
-# Boilerplate
+# go-fullstack-boilerplate
 
-A Go + TypeScript boilerplate: REST API, web app, admin console, mobile app and a spec hub.
-It ships the foundation (auth, users, admin, files, appconfig, support, realtime,
-notifications, cache / pub/sub / queue / outbox) and five demo modules a fork can keep or
-remove: chats, photos, safety, moderation and store subscriptions.
+[![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Gin](https://img.shields.io/badge/Gin-web%20framework-008ECF)](https://gin-gonic.com)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1%20(huma)-6BA539?logo=openapiinitiative&logoColor=white)](https://huma.rocks)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-GORM%20%C2%B7%20goose-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)](https://nuxt.com)
+[![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)](https://expo.dev)
+[![Turborepo](https://img.shields.io/badge/Turborepo-pnpm-EF4444?logo=turborepo&logoColor=white)](https://turbo.build)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**A production-ready Go full-stack boilerplate and starter kit: a Golang REST API (Gin, huma
+OpenAPI 3.1, GORM, PostgreSQL, Redis), a Nuxt 4 web app with an admin dashboard, and an Expo
+React Native mobile app, in one Turborepo monorepo.**
+
+Use it to start a SaaS, a community or social app, or any product that needs web, mobile and an
+admin console on one Go backend. Click **Use this template** on GitHub to get your own copy.
+
+It ships the foundation (email / phone OTP and Google / Apple / Facebook sign-in, RBAC admin,
+S3 file uploads, WebSocket realtime, push and email notifications, app config, support,
+cache / pub/sub / queue / outbox) and five demo modules a fork can keep or remove: chats,
+photos, safety, moderation and store subscriptions.
 
 - Product scope, MVP vs later, and business-logic principles: [`SUMMARY.md`](SUMMARY.md)
 - Business spec: [`apps/specs/specs/boilerplate/_index.md`](apps/specs/specs/boilerplate/_index.md)
 - Conventions (agent entry point): [`CLAUDE.md`](CLAUDE.md); other agents: [`AGENTS.md`](AGENTS.md)
 - How to work (setup, spec first, generators, gates, commits): [`docs/workflow.md`](docs/workflow.md)
 - Where to find what: [`docs/codebase-summary.md`](docs/codebase-summary.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  web["apps/web<br/>Nuxt 4 + admin"] -->|REST + WebSocket| api
+  mobile["apps/mobile<br/>Expo"] -->|REST + WebSocket| api
+  subgraph go["apps/api (Go)"]
+    api["cmd/api<br/>Gin + huma"] --> modules["module/*<br/>auth, users, admin, files, ..."]
+    worker["cmd/worker<br/>asynq jobs, cron"] --> modules
+    modules --> components["component/*<br/>cache, queue, pubsub, storage, mailer, push"]
+  end
+  components --> pg[(PostgreSQL)]
+  components --> redis[(Redis)]
+  components --> s3[(S3 / MinIO)]
+  components --> smtp[SMTP / SMS / push]
+```
+
+The API and the worker share the same modules. The OpenAPI 3.1 contract generated from the API
+feeds the typed clients (Orval) of the web and mobile apps.
 
 ## Stack
 
@@ -74,29 +110,29 @@ Dev services:
 
 | Service  | Address                 | Credentials                     |
 | -------- | ----------------------- | ------------------------------- |
-| Postgres | `localhost:5432`        | `user` / `password`, db `go_ts_boilerplate` |
+| Postgres | `localhost:5432`        | `user` / `password`, db `go_fullstack_boilerplate` |
 | Redis    | `localhost:6379`        | none                            |
 | Mailpit  | SMTP `localhost:1025`, inbox `localhost:8025` | none                  |
 
 Redis is started for the Redis drivers to come: the cache, pub/sub and queue of the API run in
 memory today (`CACHE_DRIVER`, `PUBSUB_DRIVER`, `QUEUE_DRIVER`, see `docs/api-architecture.md`). Point
-`apps/api/.env` at the rest: `DATABASE_URL=postgresql://user:password@localhost:5432/go_ts_boilerplate?sslmode=disable`.
+`apps/api/.env` at the rest: `DATABASE_URL=postgresql://user:password@localhost:5432/go_fullstack_boilerplate?sslmode=disable`.
 Every API variable is documented in [`apps/api/.env.example`](apps/api/.env.example).
 
-### Object storage (shared dev MinIO)
+### Object storage (shared dev S3)
 
 Photos, chat media, report evidence and data exports go to the
-shared dev MinIO at `https://s3.example.com`, bucket `go-ts-boilerplate-photos` (private:
+shared dev S3 / MinIO at `https://s3.<your-domain>`, bucket `<your-bucket>` (private:
 everything is read through signed URLs). In `apps/api/.env`:
 
 ```bash
-S3_BUCKET=go-ts-boilerplate-photos
+S3_BUCKET=<your-bucket>
 S3_ACCESS_KEY_ID=<ask the team lead>        # never commit, never paste in tickets or chat
 S3_SECRET_ACCESS_KEY=<ask the team lead>
 S3_REGION=us-east-1
-S3_ENDPOINT=https://s3.example.com
+S3_ENDPOINT=https://s3.<your-domain>
 S3_FORCE_PATH_STYLE=true
-S3_PUBLIC_URL=https://s3.example.com
+S3_PUBLIC_URL=https://s3.<your-domain>
 S3_KEY_PREFIX=dev/<your-name>/
 ```
 
@@ -145,3 +181,7 @@ Which other gate a change needs (i18n, spec, docs, generators): [`docs/workflow.
 `docker-compose.full-dev-deploy.yaml` with `.env.deploy.example` runs the API image built from
 `apps/api/Dockerfile` (a `migrate` service applies the goose migrations first) with Postgres and
 Redis (e.g. as a Portainer stack). The production hosting decision belongs to the launch milestone.
+
+## License
+
+[MIT](LICENSE) © 2026 Dong Nguyen (Nolan)

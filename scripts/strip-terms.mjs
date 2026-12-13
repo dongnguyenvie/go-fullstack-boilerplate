@@ -65,7 +65,7 @@ export const GROUPS = [
     // docs/new-project.md §6: the boilerplate's own names, which the rename of §3.3 replaces.
     words: false,
     patterns: [
-      '(?i:go-ts-boilerplate)',
+      '(?i:go-fullstack-boilerplate)',
       'com\\.example\\.boilerplate',
       'specs/boilerplate',
       '(?<![A-Za-z0-9])BP-[0-9]+',
